@@ -72,3 +72,6 @@ buck-out/
 web-build/
 
 # @end expo-cli
+
+# Local merchant keys (copy src/secrets.example.js to src/secrets.js)
+src/secrets.js

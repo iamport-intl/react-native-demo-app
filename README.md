@@ -1,5 +1,19 @@
 # react-native-demo-app
 
+## Setup: merchant keys
+
+The demo reads the merchant keys from `src/secrets.js`. That file is listed in `.gitignore` and is never committed, so you create it yourself:
+
+```sh
+cp src/secrets.example.js src/secrets.js
+```
+
+Then fill in `CHAIPAY_KEY` (client key) and `SECRET_KEY` (secret key) of a **test** merchant. Never use a production merchant's keys here.
+
+- If `src/secrets.js` is missing, the bundler stops with `Unable to resolve module ../../secrets`. If the keys are empty, the Payment screen shows a message instead of the checkout.
+- The SDK in `paymentSDK/` talks to the **dev** environment by default (`env` prop, default `"dev"` in `paymentSDK/Checkout.js`; URLs per environment in `paymentSDK/constants.js`). Use keys from the same environment.
+- The demo signs the payment request inside the app with the secret key. That is for demo use only. A real app must create the signature on its own server and must never ship the secret key in the app.
+
 ## Enable deep linking in ANDROID:
 
 To create a link to your app content, add an intent filter that contains these elements and attribute values in your AndroidManifest.xml:
@@ -118,7 +132,7 @@ Examples:
 
 ```javascript
 var payload = {
-    "key": "lzrYFPfyMLROallZ",
+    "key": "<your client key>",
     "pmt_channel": ZALOPAY,
     "pmt_method": ZALOPAY_WALLET,
     "merchant_order_id": 'MERCHANT1628666326578',

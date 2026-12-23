@@ -241,10 +241,9 @@ class Checkout extends React.Component {
     }
 
     _afterResponseFromGateway = (orderRef="", queryString="") =>{
-        const { paymentChannel } = this.props;
+        const { paymentChannel, chaipayKey } = this.props;
         let url = "https://dev-api.chaipay.io/api/handleShopperRedirect/"+paymentChannel+"?chaiMobileSDK=true&"+queryString;
         console.warn("URL after payment Gateway : ",url);
-        let chaipayKey = "lzrYFPfyMLROallZ";
         let requestConfig = {
             timeout:30000, 
             headers:{

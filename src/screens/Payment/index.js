@@ -6,6 +6,9 @@ import Checkout from 'chaipay-sdk';
 //const client = require('chaipay')
 import axios from 'axios';
 import { useFocusEffect } from '@react-navigation/native';
+// Keys come from src/secrets.js, which is not committed.
+// Create it with: cp src/secrets.example.js src/secrets.js
+import { CHAIPAY_KEY, SECRET_KEY } from '../../secrets';
 
 // TODO
   // 1. Add env variable which can have 3 values "dev","staging","prod" using this we should use the respective domain for API requests
@@ -33,7 +36,7 @@ const Payment = ({ route }) => {
   const [url, setUrl] = useState("");
   
   var payload = {
-    "key": "lzrYFPfyMLROallZ",
+    "key": CHAIPAY_KEY,
     //navigation "navigation":navigation,
     "pmt_channel": channel,
     "pmt_method": method,
@@ -113,6 +116,16 @@ const [ pageLoading, setPageLoading ] = useState(false);
         }
     }
   
+  if (!CHAIPAY_KEY || !SECRET_KEY) {
+    const message = "CHAIPAY_KEY or SECRET_KEY is empty. Copy src/secrets.example.js to src/secrets.js and fill in a test merchant's keys.";
+    console.error(message);
+    return (
+      <View style={styles.container}>
+        <Text>{message}</Text>
+      </View>
+    );
+  }
+
   return (
     <ScrollView
       contentContainerStyle={{flex:1, marginBottom:100}}
@@ -127,7 +140,7 @@ const [ pageLoading, setPageLoading ] = useState(false);
         amount={data["amount"]}
         currency={data["currency"]}
         // fetchHashUrl={domain+"/getHash"}
-        secretKey="0e94b3232e1bf9ec0e378a58bc27067a86459fc8f94d19f146ea8249455bf242"
+        secretKey={SECRET_KEY}
         shippingAddress={data["shipping_details"]}
         billingAddress={data["billing_details"]}
         orderDetails={data["order_details"]}
